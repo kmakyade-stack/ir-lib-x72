@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>IT上場企業 1000本ノック</title>
+<title>上場企業 1000本ノック</title>
 <style>
 :root{
   --gray-l:#D0D0CE; --black:#080808; --gray-m:#696965; --red:#FF0000; --olive:#78600C; --white:#FFFFFF;
@@ -23,6 +23,7 @@ button,input,select,textarea{font-family:inherit; font-size:12px; color:var(--bl
 .btn:hover{border-color:var(--olive); color:var(--olive);}
 .btn:disabled{color:var(--gray-l); border-color:var(--gray-l); cursor:default;}
 .btn.sm{padding:2px 8px; font-size:11px; color:var(--gray-m);}
+.btn.on{background:var(--black); color:var(--white); border-color:var(--black);}
 .btn.pri{border-color:var(--black); background:var(--black); color:var(--white);}
 .btn.pri:hover{border-color:var(--olive); background:var(--olive); color:var(--white);}
 .btn.done{border-color:var(--olive); color:var(--olive);}
@@ -170,7 +171,8 @@ details.gl .gi{margin-bottom:4px;}
 </style>
 </head>
 <body>
-<h1>IT上場企業 1000本ノック</h1>
+<h1>上場企業 1000本ノック</h1>
+<div class="top" id="entry"></div>
 <p class="sub" id="sub">読み込み中…</p>
 <div class="top">
   <a href="index.html">IRライブラリへ</a>
@@ -216,8 +218,9 @@ details.gl .gi{margin-bottom:4px;}
 <script>
 'use strict';
 /* ===== 定数 ===== */
-const TYPE_NAMES={IT01:'受託開発',IT02:'SES・技術者派遣',IT03:'ITコンサル・DX支援',IT04:'AI・データ受託',IT05:'SaaS・自社プロダクト',IT06:'組込み・検証',IT07:'インフラ・運用保守・セキュリティ',IT08:'Web制作・デジタルマーケ支援',IT09:'プラットフォーム・メディア',IT10:'ゲーム・コンテンツ',IT11:'BPO・情報処理サービス'};
+const TYPE_NAMES={IT01:'受託開発',IT02:'SES・技術者派遣',IT03:'ITコンサル・DX支援',IT04:'AI・データ受託',IT05:'SaaS・自社プロダクト',IT06:'組込み・検証',IT07:'インフラ・運用保守・セキュリティ',IT08:'Web制作・デジタルマーケ支援',IT09:'プラットフォーム・メディア',IT10:'ゲーム・コンテンツ',IT11:'BPO・情報処理サービス',MK01:'総合広告代理店',MK02:'PR・インフルエンサー',MK03:'販促・SP・地域広告',MK04:'クリエイティブ・映像制作',MK05:'通販・ダイレクトマーケ支援',MK06:'市場調査',SL01:'営業代行・IS代行',SL02:'販売代理店',SL03:'営業・販売の人材派遣・店頭支援',HR01:'人材紹介',HR02:'採用代行・採用支援',MD01:'放送',MD02:'新聞・出版'};
 const TYPE_KEYS=Object.keys(TYPE_NAMES).concat(['非IT','未分類']);
+const DM_KEYS=['IT','マーケ','セールス','採用支援','媒体','広告主（直販）','領域外'];
 const CUSTOMERS=['大企業','中小企業','個人','官公庁・公共'];
 const PRICINGS=['月額','従量','人月・稼働','成果報酬・手数料','売り切り・請負','広告'];
 const MARKETS=['プライム','スタンダード','グロース'];
@@ -255,7 +258,7 @@ function fmtOku(v){return v==null?'－':Math.round(v/1e8).toLocaleString('en-US'
 function fmtPct(v){return v==null?'－':v.toFixed(1)+'%';}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function safeUrl(u){return typeof u==='string'&&/^https?:\/\//i.test(u)?u:null;}
-function typeKey(t){ if(!t) return '未分類'; if(/^IT\d\d$/.test(t)) return t; if(t.indexOf('非IT')===0) return '非IT'; return '未分類'; }
+function typeKey(t){ if(!t) return '未分類'; if(/^(IT|MK|SL|HR|MD)\d\d$/.test(t)) return t; if(t.indexOf('非IT')===0) return '非IT'; return '未分類'; }
 function typeLabel(t){ if(!t) return ''; return TYPE_NAMES[t]?t+' '+TYPE_NAMES[t]:t; }
 function typeKeyLabel(k){ return TYPE_NAMES[k]?k+' '+TYPE_NAMES[k]:k; }
 
@@ -273,7 +276,7 @@ function loadStore(){
 function saveStore(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(store)); }catch(e){} }
 
 /* ===== データ ===== */
-let COMPANIES=[],ROWS=[],BY={},DOCS=new Map(),META={updated:''},FIN={},FINA={},PROF={};
+let COMPANIES=[],ROWS=[],BY={},DOCS=new Map(),META={updated:''},FIN={},FINA={},PROF={},ACQ={};
 function fetchJson(path,optional){
   return fetch(path,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(path+' '+r.status); return r.json(); })
     .catch(function(e){ if(optional) return null; throw e; });
@@ -299,6 +302,8 @@ function buildRows(){
     bs.forEach(function(b){ if(b&&b.type) any.add(typeKey(b.type)); });
     if(!any.size) any.add('未分類');
     c.anyKeys=any;
+    c.dm=new Set(Array.isArray(co.domains)?co.domains.filter(function(x){return DM_KEYS.indexOf(x)>=0&&x!=='領域外';}):[]);
+    if(!c.dm.size) c.dm.add((p&&p.main_type)?'領域外':'IT');  // domains が空：札があれば領域外、札も無ければ今まで載っていたのでIT
     c.cust=new Set(); c.pric=new Set(); const vts=[];
     bs.forEach(function(b){ (b.customer||[]).forEach(function(x){c.cust.add(x);}); (b.pricing||[]).forEach(function(x){c.pric.add(x);}); if(b.vertical) vts.push(b.vertical); });
     c.vert=norm(vts.join(' '));
@@ -320,7 +325,7 @@ function buildDocs(arr){
 let S;
 let WANT_REVEAL=false;  // 次に暗記カードを描くとき、その社を全部表示で開く
 function defState(){
-  return {tab:'list',q:'',ty:new Set(TYPE_KEYS.filter(function(k){return k!=='非IT';})),tm:'main',cu:new Set(),pr:new Set(),vt:'',mk:new Set(),bd:'',rd:'',
+  return {tab:'list',q:'',ty:new Set(TYPE_KEYS),dm:new Set(DM_KEYS.filter(function(k){return k!=='領域外';})),tm:'main',cu:new Set(),pr:new Set(),vt:'',mk:new Set(),bd:'',rd:'',
     sl:'',sh:'',ol:'',oh:'',ml:'',mh:'',cl:'',ch:'',sort:'mcap',dir:'desc',grp:false,c:'',qm:'fwd'};
 }
 const SCALARS=['tab','q','tm','vt','bd','rd','sl','sh','ol','oh','ml','mh','cl','ch','sort','dir','c','qm'];
@@ -330,6 +335,8 @@ function toHash(){
   ['cu','pr','mk'].forEach(function(k){ if(S[k].size) p.set(k,Array.from(S[k]).join(',')); });
   let same=S.ty.size===d.ty.size; if(same) S.ty.forEach(function(x){ if(!d.ty.has(x)) same=false; });
   if(!same) p.set('ty',Array.from(S.ty).join(','));
+  let sdm=S.dm.size===d.dm.size; if(sdm) S.dm.forEach(function(x){ if(!d.dm.has(x)) sdm=false; });
+  if(!sdm) p.set('dm',Array.from(S.dm).join(','));
   if(S.grp) p.set('grp','1');
   return p.toString();
 }
@@ -338,6 +345,7 @@ function fromHash(str){
   SCALARS.forEach(function(k){ if(p.has(k)) d[k]=p.get(k); });
   ['cu','pr','mk'].forEach(function(k){ if(p.has(k)) d[k]=new Set(p.get(k).split(',').filter(Boolean)); });
   if(p.has('ty')) d.ty=new Set(p.get('ty').split(',').filter(Boolean));
+  if(p.has('dm')) d.dm=new Set(p.get('dm').split(',').filter(Boolean));
   d.grp=p.get('grp')==='1';
   if(d.tab==='list'&&p.has('c')&&!p.has('tab')) d.tab='card';
   if(d.tab==='card'){ d.tab='quiz'; d.qm='fwd'; WANT_REVEAL=true; }  // 旧「1社カード」のURLは暗記カードの全部表示で開く
@@ -372,6 +380,7 @@ function computeList(){
     for(let i=0;i<words.length;i++) if(c.hay.indexOf(words[i])<0) return false;
     if(S.tm==='main'){ if(!S.ty.has(c.mainKey)) return false; }
     else { let ok=false; c.anyKeys.forEach(function(k){ if(S.ty.has(k)) ok=true; }); if(!ok) return false; }
+    { let ok=false; c.dm.forEach(function(k){ if(S.dm.has(k)) ok=true; }); if(!ok) return false; }
     if(S.cu.size){ let ok=false; S.cu.forEach(function(x){ if(c.cust.has(x)) ok=true; }); if(!ok) return false; }
     if(S.pr.size){ let ok=false; S.pr.forEach(function(x){ if(c.pric.has(x)) ok=true; }); if(!ok) return false; }
     if(vt&&c.vert.indexOf(vt)<0) return false;
@@ -456,9 +465,10 @@ function buildFilters(){
   tmSel.addEventListener('change',function(){ S.tm=tmSel.value; onFilter(); }); CTL.tm=tmSel;
   const all=h('button',{cls:'btn sm',type:'button',text:'すべて選択',onclick:function(){ TYPE_KEYS.forEach(function(k){S.ty.add(k);}); syncControls(); onFilter(); }});
   const none=h('button',{cls:'btn sm',type:'button',text:'すべて解除',onclick:function(){ S.ty.clear(); syncControls(); onFilter(); }});
-  const def=h('button',{cls:'btn sm',type:'button',text:'既定（非ITだけ外す）',onclick:function(){ S.ty=defState().ty; syncControls(); onFilter(); }});
+  const def=h('button',{cls:'btn sm',type:'button',text:'既定（領域外だけ外す）',onclick:function(){ S.ty=defState().ty; S.dm=defState().dm; syncControls(); onFilter(); }});
   box.appendChild(fgroup('区分',h('div',{cls:'qrow',style:'margin-bottom:4px'},tmSel,all,none,def),
     chkGroup('ty',TYPE_KEYS.map(function(k){return [k,typeKeyLabel(k)];}),function(){return S.ty;})));
+  box.appendChild(fgroup('領域',chkGroup('dm',DM_KEYS.map(function(k){return [k,k];}),function(){return S.dm;})));
   box.appendChild(fgroup('主な顧客',chkGroup('cu',CUSTOMERS.map(function(x){return [x,x];}),function(){return S.cu;})));
   box.appendChild(fgroup('課金型',chkGroup('pr',PRICINGS.map(function(x){return [x,x];}),function(){return S.pr;})));
   const vt=h('input',{type:'text',placeholder:'例：物流・医療・建設'}); vt.addEventListener('input',function(){S.vt=vt.value;onFilter();}); CTL.vt=vt;
@@ -474,9 +484,18 @@ function buildFilters(){
   box.appendChild(h('div',{style:'margin-top:10px'},h('button',{cls:'btn',type:'button',text:'絞り込みをすべてリセット',onclick:function(){
     const keep={tab:S.tab,c:S.c,qm:S.qm,sort:S.sort,dir:S.dir,grp:S.grp}; S=Object.assign(defState(),keep); syncControls(); onFilter(); }})));
 }
+const ENTRIES=[['IT',['IT']],['マーケ・セールス',['マーケ','セールス','広告主（直販）']],['採用支援',['採用支援']],['媒体',['媒体']],['すべて',DM_KEYS]];
+function sameSet(set,arr){ return set.size===arr.length&&arr.every(function(x){return set.has(x);}); }
+function syncEntry(){ const box=$('entry'); if(!box) return; box.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',sameSet(S.dm,ENTRIES[i][1])); }); }
+function buildEntry(){
+  const box=$('entry'); box.replaceChildren();
+  ENTRIES.forEach(function(e){ box.appendChild(h('button',{cls:'btn',type:'button',text:e[0],onclick:function(){
+    S.dm=new Set(e[1]); if(S.tab!=='list'){ S.tab='list'; } syncControls(); onFilter(); setTab('list'); }})); });
+}
 function syncControls(){
   $('q').value=S.q; $('sort').value=S.sort; $('grp').checked=S.grp; $('dir').textContent=S.dir==='desc'?'降順 ▼':'昇順 ▲';
-  ['ty','cu','pr','mk'].forEach(function(k){ for(const v in CTL.chk[k]) CTL.chk[k][v].checked=S[k].has(v); });
+  ['ty','dm','cu','pr','mk'].forEach(function(k){ for(const v in CTL.chk[k]) CTL.chk[k][v].checked=S[k].has(v); });
+  syncEntry();
   CTL.tm.value=S.tm; CTL.vt.value=S.vt; CTL.bd.value=S.bd; CTL.rd.value=S.rd;
   ['sl','sh','ol','oh','ml','mh','cl','ch'].forEach(function(k){ CTL[k].value=S[k]; });
 }
@@ -770,6 +789,28 @@ function partTip(c){
   return h('div',{cls:'tip'},h('span',{cls:'tiplabel',text:'覚え方'}),h('span',{text:m.text}),
     m.basis?h('div',{cls:'tipsrc',text:'根拠：'+m.basis}):null);
 }
+function partDomains(c){
+  const t=h('div',{cls:'tags'},h('span',{cls:'tag',text:'領域'}));
+  let any=false; DM_KEYS.forEach(function(k){ if(k!=='領域外'&&c.dm.has(k)){ t.appendChild(h('span',{cls:'badge',text:k})); any=true; } });
+  if(!any) t.appendChild(h('span',{cls:'badge gry',text:'領域外'}));
+  return t;
+}
+/* 買収の歴史（有報の沿革より） */
+function partAcq(c){
+  const arr=ACQ&&Array.isArray(ACQ[c.code])?ACQ[c.code]:[];
+  if(!arr.length) return null;
+  const w=h('div',{cls:'sec manee'}); w.appendChild(h('h2',{text:'買収の歴史（有報の沿革より）'}));
+  function line(a){ return h('p',null,h('span',{cls:'mut',text:(a.ym||'')+'　'}),a.text||''); }
+  arr.slice(0,5).forEach(function(a){ w.appendChild(line(a)); });
+  if(arr.length>5){
+    const rest=h('div',{hidden:true}); arr.slice(5).forEach(function(a){ rest.appendChild(line(a)); });
+    const btn=h('button',{cls:'btn sm',type:'button',text:'ほか'+(arr.length-5)+'件を表示'});
+    btn.addEventListener('click',function(){ rest.hidden=!rest.hidden; btn.textContent=rest.hidden?'ほか'+(arr.length-5)+'件を表示':'たたむ'; });
+    w.appendChild(btn); w.appendChild(rest);
+  }
+  w.appendChild(h('div',{cls:'src',text:'有報の沿革から機械で拾い、AIで外部の買収に絞ったもの（グループ内の再編が混ざることがあります）'}));
+  return w;
+}
 /* 暗記カードの全部表示 */
 function fillCard(card,c){
   const tp=partTip(c); if(tp) card.appendChild(tp);
@@ -781,9 +822,11 @@ function fillCard(card,c){
     if(c.p.sub_type) t.appendChild(h('span',{cls:'badge sub2',text:'副：'+typeLabel(c.p.sub_type)}));
     card.appendChild(t);
   }
+  card.appendChild(partDomains(c));
   card.appendChild(partBiz(c,idMask));
   const g=partGloss(c); if(g) card.appendChild(g);
   card.appendChild(partMA(c));
+  { const aq=partAcq(c); if(aq) card.appendChild(aq); }
   card.appendChild(partReadMemo(c));
 }
 /* ===== C. 暗記モード ===== */
@@ -860,6 +903,7 @@ function renderQuiz(){
       const tp=partTip(c); if(tp) card.appendChild(tp);
       card.appendChild(h('div',{cls:'ctitle',text:c.display}));
       card.appendChild(h('div',{cls:'csub',text:c.market}));
+      card.appendChild(partDomains(c));
       card.appendChild(partFin(c));
       card.appendChild(h('div',{cls:'cover go',role:'button',tabindex:'0',title:'クリックで全部表示',text:'何を・誰に・どうやって稼ぐ会社か、思い出してから裏を開く',
         onclick:function(){ quizAct('reveal'); },
@@ -875,7 +919,7 @@ function renderQuiz(){
       const tp=partTip(c); if(tp) card.appendChild(tp);
       card.appendChild(partFin(c));
       const g=partGloss(c); if(g) card.appendChild(g);
-      card.appendChild(partMA(c)); card.appendChild(partReadMemo(c));
+      card.appendChild(partMA(c)); { const aq=partAcq(c); if(aq) card.appendChild(aq); } card.appendChild(partReadMemo(c));
     } else card.appendChild(h('div',{cls:'cover',text:'社名を思い出してから答えを開く'}));
   }
   root.appendChild(card);
@@ -977,16 +1021,16 @@ function init(){
   $('grp').addEventListener('change',function(){S.grp=$('grp').checked;onFilter();});
   let qt; $('q').addEventListener('input',function(){ S.q=$('q').value; clearTimeout(qt); qt=setTimeout(onFilter,150); });
   document.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click',function(){ setTab(t.getAttribute('data-tab')); }); });
-  buildFilters(); setupIO();
+  buildFilters(); buildEntry(); setupIO();
   $('flt').open=window.innerWidth>=720;
   Promise.all([
     fetchJson('data/companies.json',false), fetchJson('data/finance.json',true), fetchJson('data/fin.json',true),
-    fetchJson('data/profiles.json',true), fetchJson('data/documents.json',true), fetchJson('data/meta.json',true)
+    fetchJson('data/profiles.json',true), fetchJson('data/documents.json',true), fetchJson('data/meta.json',true), fetchJson('data/acq.json',true)
   ]).then(function(r){
-    COMPANIES=Array.isArray(r[0])?r[0]:[]; FINA=r[1]||{}; FIN=r[2]||{}; PROF=r[3]||{}; META=r[5]||{};
+    COMPANIES=Array.isArray(r[0])?r[0]:[]; FINA=r[1]||{}; FIN=r[2]||{}; PROF=r[3]||{}; META=r[5]||{}; ACQ=(r[6]&&typeof r[6]==='object'&&!Array.isArray(r[6]))?r[6]:{};
     buildDocs(Array.isArray(r[4])?r[4]:[]);
     buildRows();
-    $('sub').textContent='東証 情報・通信業＋IT関連の上場企業を、誰に・何を・どうやって売るか／お金の流れで覚える暗記ページ'+(META.updated?'｜データ更新 '+META.updated:'');
+    $('sub').textContent='東証の上場企業（IT・マーケ・セールス・採用支援・媒体）を、誰に・何を・どうやって売るか／お金の流れで覚える暗記ページ'+(META.updated?'｜データ更新 '+META.updated:'');
     syncControls(); VIEW=computeList(); renderAll();
   }).catch(function(e){
     $('sub').textContent='データを読み込めませんでした（'+(e&&e.message?e.message:'エラー')+'）。http で配信された環境で開いてください。';

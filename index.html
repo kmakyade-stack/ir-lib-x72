@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>IT上場企業 IRライブラリ</title>
+<title>上場企業 IRライブラリ</title>
 <style>
 :root{
   --gray-l:#D0D0CE; --black:#080808; --gray-m:#696965; --red:#FF0000; --olive:#78600C;
@@ -75,9 +75,9 @@ select{font-family:inherit; font-size:12px; padding:8px; border:1px solid var(--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 </head>
 <body>
-<h1>IT上場企業 IRライブラリ</h1>
-<p class="sub" style="margin-bottom:4px"><a href="learn.html" style="color:var(--olive)">IT上場企業 1000本ノック（暗記ページ）→</a></p>
-<p class="sub">東証 情報・通信業＋IT関連（サービス業等から追加）｜中期経営計画・決算説明資料・成長可能性・M&A開示（過去1年）</p>
+<h1>上場企業 IRライブラリ</h1>
+<p class="sub" style="margin-bottom:4px"><a href="learn.html" style="color:var(--olive)">上場企業 1000本ノック（暗記ページ）→</a></p>
+<p class="sub">東証の上場企業（IT・マーケ・セールス・採用支援・媒体・広告主（直販））｜中期経営計画・決算説明資料・成長可能性・M&A開示（過去1年）</p>
 <div class="controls">
   <input type="search" id="q" placeholder="企業名・証券コード・法人番号・キーワード（要約全文を検索）">
   <select id="kind">
@@ -92,6 +92,14 @@ select{font-family:inherit; font-size:12px; padding:8px; border:1px solid var(--
     <option>プライム</option>
     <option>スタンダード</option>
     <option>グロース</option>
+  </select>
+  <select id="domain">
+    <option value="">全領域</option>
+    <option value="IT">IT</option>
+    <option value="マーケ・セールス">マーケ・セールス</option>
+    <option value="採用支援">採用支援</option>
+    <option value="媒体">媒体</option>
+    <option value="広告主（直販）">広告主（直販）</option>
   </select>
   <label class="machk"><input type="checkbox" id="maonly">M&A言及あり</label>
   <select id="sort">
@@ -177,8 +185,11 @@ function filtered(){
   const q=norm(document.getElementById("q").value.trim());
   const k=document.getElementById("kind").value;
   const mk=document.getElementById("market").value;
+  const dmSel=document.getElementById("domain").value;
+  const dmSet=dmSel==="マーケ・セールス"?["マーケ","セールス","広告主（直販）"]:(dmSel?[dmSel]:null);
   const terms=q.split(/\s+/).filter(Boolean);
   let r=COMPANIES.filter(x=>
+    (!dmSet||(Array.isArray(x.domains)&&x.domains.length?x.domains:["IT"]).some(d=>dmSet.includes(d))) &&
     terms.every(t=>x.blob.includes(t)) &&
     (!mk||x.market===mk) &&
     (!k||x.docs.some(d=>d.kind===k)) &&
@@ -533,7 +544,7 @@ function registerExcl(){
   render();
 }
 
-["q","kind","market","sort","dir","maonly","revmin","revmax","mcmin","mcmax"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{page=0;render();}));
+["q","kind","market","domain","sort","dir","maonly","revmin","revmax","mcmin","mcmax"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{page=0;render();}));
 
 const exclDrop=document.getElementById("exclDrop");
 exclDrop.addEventListener("click",()=>document.getElementById("exclFile").click());

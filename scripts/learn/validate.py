@@ -6,13 +6,15 @@
 import json, os, re, sys
 
 TYPES = {f"IT{i:02d}" for i in range(1, 12)}
+# 2026-12-01 マーケ・セールス等のIT以外の型（正本は wiki「マーケ・セールス事業モデル類型」）
+MS_TYPES = {"MK01", "MK02", "MK03", "MK04", "MK05", "MK06", "SL01", "SL02", "SL03", "HR01", "HR02", "MD01", "MD02"}
 CUSTOMER = {"大企業", "中小企業", "個人", "官公庁・公共"}
 PRICING = {"月額", "従量", "人月・稼働", "成果報酬・手数料", "売り切り・請負", "広告"}
 GYOSHU = {"飲食業", "小売業", "卸売業", "建設業", "製造業", "運送業", "サービス業", "医療業", "介護業", "宿泊業"}
 
 
 def ok_type(t):
-    if t in TYPES:
+    if t in TYPES or t in MS_TYPES:
         return True
     m = re.fullmatch(r"非IT-(.+)", t or "")
     if not m:
@@ -33,7 +35,7 @@ def check_skeleton(d, fin=None):
         errs.append(f"main_type={d.get('main_type')}")
     if d.get("sub_type") is not None and not ok_type(d.get("sub_type")):
         errs.append(f"sub_type={d.get('sub_type')}")
-    if d.get("non_it") != str(d.get("main_type", "")).startswith("非IT-"):
+    if d.get("non_it") != (str(d.get("main_type", "")).startswith("非IT-") or d.get("main_type") in MS_TYPES):
         errs.append("non_it と main_type の不一致")
     types = [b.get("type") for b in bs]
     if d.get("main_type") not in types:
