@@ -1,5 +1,184 @@
 [
  {
+  "code": "2461",
+  "date": "2026-12-18",
+  "title": "株式会社Wacworks及び株式会社Qハックジャパンの株式取得（子会社化）に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598760.pdf",
+  "summary": "",
+  "ma": "株式会社Wacworks及び株式会社Qハックジャパンの株式取得（子会社化）に関するお知らせ"
+ },
+ {
+  "code": "4448",
+  "date": "2026-12-18",
+  "title": "株式会社mogの株式の取得（子会社化）に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598777.pdf",
+  "summary": "",
+  "ma": "株式会社mogの株式の取得（子会社化）に関するお知らせ"
+ },
+ {
+  "code": "4448",
+  "date": "2026-12-18",
+  "title": "株式会社Acsportの株式の取得（子会社化）に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598741.pdf",
+  "summary": "",
+  "ma": "株式会社Acsportの株式の取得（子会社化）に関するお知らせ"
+ },
+ {
+  "code": "4448",
+  "date": "2026-12-18",
+  "title": "完全子会社の吸収合併に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598725.pdf",
+  "summary": "",
+  "ma": "完全子会社の吸収合併に関するお知らせ"
+ },
+ {
+  "code": "5137",
+  "date": "2026-12-18",
+  "title": "事業計画及び成長可能性に関する事項",
+  "kind": "成長可能性",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599053.pdf",
+  "summary": "",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261218599053.pdf"
+ },
+ {
+  "code": "3683",
+  "date": "2026-12-18",
+  "title": "株式会社パルネットコーポレーションのVAN事業の会社分割による当社への承継に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599429.pdf",
+  "summary": "",
+  "ma": "株式会社パルネットコーポレーションのVAN事業の会社分割による当社への承継に関するお知らせ"
+ },
+ {
+  "code": "3683",
+  "date": "2026-12-18",
+  "title": "株式会社ひむか流通ネットワークの株式の取得（子会社化）に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599481.pdf",
+  "summary": "",
+  "ma": "株式会社ひむか流通ネットワークの株式の取得（子会社化）に関するお知らせ"
+ },
+ {
+  "code": "5132",
+  "date": "2026-12-18",
+  "title": "会社分割による持株会社体制への移行に伴う 吸収分割契約の締結に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599495.pdf",
+  "summary": "",
+  "ma": "会社分割による持株会社体制への移行に伴う 吸収分割契約の締結に関するお知らせ"
+ },
+ {
+  "code": "5586",
+  "date": "2026-12-18",
+  "title": "事業計画及び成長可能性に関する説明資料",
+  "kind": "成長可能性",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598150.pdf",
+  "summary": "",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261217598150.pdf"
+ },
+ {
+  "code": "2315",
+  "date": "2026-12-18",
+  "title": "中期経営計画（2027年10月期～2029年10月期）に関するお知らせ ～「SECURE & GROW 2027-2029」～",
+  "kind": "中期経営計画",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598850.pdf",
+  "summary": "",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261217598850.pdf"
+ },
+ {
+  "code": "2323",
+  "date": "2026-12-18",
+  "title": "株式会社リピストの株式取得に伴う財務上の特約が付された金銭消費貸借契約の締結に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599464.pdf",
+  "summary": "",
+  "ma": "株式会社リピストの株式取得に伴う財務上の特約が付された金銭消費貸借契約の締結に関するお知らせ"
+ },
+ {
+  "code": "2471",
+  "date": "2026-12-18",
+  "title": "株式会社ミチルワグループの株式取得（完全子会社化）及び 特定子会社の異動並びに資金の借入れに関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599395.pdf",
+  "summary": "",
+  "ma": "株式会社ミチルワグループの株式取得（完全子会社化）及び 特定子会社の異動並びに資金の借入れに関するお知らせ"
+ },
+ {
+  "code": "2492",
+  "date": "2026-12-18",
+  "title": "連結子会社の異動（株式取得）に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599239.pdf",
+  "summary": "",
+  "ma": "連結子会社の異動（株式取得）に関するお知らせ"
+ },
+ {
+  "code": "3976",
+  "date": "2026-12-18",
+  "title": "連結子会社（特定子会社）の解散及び清算に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598858.pdf",
+  "summary": "",
+  "ma": "連結子会社（特定子会社）の解散及び清算に関するお知らせ"
+ },
+ {
+  "code": "4264",
+  "date": "2026-12-18",
+  "title": "子会社の異動（株式取得）完了に関するお知らせ（開示事項の経過）",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599125.pdf",
+  "summary": "",
+  "ma": "子会社の異動（株式取得）完了に関するお知らせ（開示事項の経過）"
+ },
+ {
+  "code": "6045",
+  "date": "2026-12-18",
+  "title": "株式会社fancerの株式取得(子会社化)に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261215596893.pdf",
+  "summary": "",
+  "ma": "株式会社fancerの株式取得(子会社化)に関するお知らせ"
+ },
+ {
+  "code": "9258",
+  "date": "2026-12-18",
+  "title": "事業計画及び成長可能性に関する説明資料",
+  "kind": "成長可能性",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598745.pdf",
+  "summary": "",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261217598745.pdf"
+ },
+ {
+  "code": "9244",
+  "date": "2026-12-18",
+  "title": "事業計画及び成長可能性に関する事項",
+  "kind": "成長可能性",
+  "url": "https://www.release.tdnet.info/inbs/140120261209594157.pdf",
+  "summary": "",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261209594157.pdf"
+ },
+ {
+  "code": "2156",
+  "date": "2026-12-18",
+  "title": "今後の成長戦略と財務戦略（自己株式を活用した第５回新株予約権の発行に関する補足説明資料）",
+  "kind": "決算説明資料",
+  "url": "https://www.release.tdnet.info/inbs/140120261218599059.pdf",
+  "summary": ""
+ },
+ {
+  "code": "4395",
+  "date": "2026-12-17",
+  "title": "DAATRA Pte Ltd.との資本業務提携に向けた基本合意に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261217598848.pdf",
+  "summary": "",
+  "ma": "DAATRA Pte Ltd.との資本業務提携に向けた基本合意に関するお知らせ"
+ },
+ {
   "code": "7069",
   "date": "2026-12-17",
   "title": "TieUps株式会社との資本業務提携に関するお知らせ",
