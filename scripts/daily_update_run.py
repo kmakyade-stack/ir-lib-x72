@@ -10,7 +10,8 @@ KW = re.compile(r"中期経営計画|中期計画|中計(?!画)|決算説明|成
 EXCLUDE = re.compile(r"訂正|延期|開催|動画|書き起こし|質疑応答")
 TEIKEI = "資本業務提携|業務資本提携|資本提携|資本・業務提携"  # 資本の提携の書き方。増やすときはここだけ直す（KW2とEX2の両方が使う）
 KW2 = re.compile(rf"株式取得|株式の取得|子会社化|株式譲受|事業譲受|吸収合併|合併契約|株式交換|株式移転|{TEIKEI}|公開買付|買収|株式譲渡|事業譲渡|持分取得|グループ化|解散|清算|会社分割|吸収分割|完全子会社化")
-KW_HOSOKU = re.compile(r"決算.*補足|補足.*資料|決算短信.*補足|説明会")
+# 補足資料は、決算の資料と分かる題だけを見る（「資金調達に関する補足説明資料」などは拾わない。2026-12-26）
+KW_HOSOKU = re.compile(r"^(?=.*(?:決算|業績|四半期|通期|月期|年度)).*(?:決算.*補足|補足.*資料|決算短信.*補足|説明会)")
 # 自己株式・自社株・新株予約権は、資本の提携と買収の題では外さない（相手に株を渡す手段として並ぶため。2026-12-24）
 EX2 = re.compile(rf"^(?!.*(?:{TEIKEI}|子会社化|事業譲受|株式譲受|(?<!自己)(?<!自社)株式の?取得に伴う)).*(?:自己株式|自社株|新株予約権)|譲渡制限付|ストック・?オプション|訂正|進捗|買付け?の?結果|決済の開始|変更|終了|完了の?お知らせに関する|質疑")
 import html as _html
@@ -30,8 +31,7 @@ docs = json.load(open(f"{REPO}/data/documents.json"))
 seen = {(d["code"], d["url"]) for d in docs}
 cfg = json.load(open(f"{REPO}/../.secrets/github.json")) if os.path.exists(f"{REPO}/../.secrets/github.json") else None
 
-has_setsumei = {d["code"] for d in docs if d["kind"] in ("決算説明資料","中期経営計画","成長可能性")}
-new = []
+new, hosoku = [], []  # hosoku＝補足資料の候補（決算説明資料が出ているかを見てから、最後に決める）
 for i in range(DAYS):
     day = (date.today() - timedelta(days=i)).strftime("%Y%m%d")
     try:
@@ -55,11 +55,18 @@ for i in range(DAYS):
             new.append({"code": code, "date": t["pubdate"][:10], "title": title_u,
                         "kind": "M&A開示", "url": url, "summary": "", "ma": title_u})
             seen.add((code, url))
-        elif code not in has_setsumei and KW_HOSOKU.search(title) and not EXCLUDE.search(title):
-            new.append({"code": code, "date": t["pubdate"][:10], "title": title_u,
-                        "kind": "決算説明資料", "url": url, "summary": ""})
+        elif KW_HOSOKU.search(title) and not EXCLUDE.search(title):
+            hosoku.append({"code": code, "date": t["pubdate"][:10], "title": title_u,
+                           "kind": "決算説明資料", "url": url, "summary": ""})
             seen.add((code, url))
     time.sleep(0.5)
+
+# 補足資料は、その会社の決算説明資料が直前60日以内（同じ日を含む）に出ていないときだけ足す。
+# 説明資料は半期ごとで、間の四半期は「決算補足説明資料」だけを出す会社があるため（2026-12-26）
+setsumei = {}
+for d in docs + new:
+    if "決算説明" in d["title"]: setsumei.setdefault(d["code"], []).append(date.fromisoformat(d["date"]))
+new += [d for d in hosoku if not any(0 <= (date.fromisoformat(d["date"]) - x).days <= 60 for x in setsumei.get(d["code"], []))]
 
 # 中計・成長可能性はReleasesへ永続保存（APIアクセス不可の場合はスキップし未アーカイブとして残す）
 if cfg:
