@@ -1,5 +1,34 @@
 [
  {
+  "code": "3137",
+  "date": "2026-12-30",
+  "title": "CID事業　中期経営計画（2027年度～2029年度）に関するお知らせ",
+  "kind": "中期経営計画",
+  "url": "https://www.release.tdnet.info/inbs/140120261230504893.pdf",
+  "summary": "CID事業の中期経営計画（2027年度～2029年度）。売上高は2026年度192百万円から2029年度750百万円、営業利益は▲289百万円から10百万円へ改善を見込む。3年以内の確実な黒字化を目指し、事業構造の改革を図る。2027年度からOEM製造を3社程度に絞って開始。",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261230504893.pdf",
+  "ma": ""
+ },
+ {
+  "code": "4487",
+  "date": "2026-12-30",
+  "title": "事業計画及び成長可能性に関する事項",
+  "kind": "成長可能性",
+  "url": "https://www.release.tdnet.info/inbs/140120261230505018.pdf",
+  "summary": "2026年9月期（2026年1～9月の9か月）売上高2,170百万円、前年同期比+23.1%、営業利益99百万円。成長戦略は認知率の向上・体験カテゴリの拡大・ユーザー数の増加の3本柱。2030年9月期売上高100億円を目標とし、2027年9月期予想は売上高3,200～3,500百万円。",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261230505018.pdf",
+  "ma": "沿革欄に、スペースモール連結子会社化（2023.08）、クルトン・エミーナ・システリア連結子会社化（2025.04）、エミーナ・システリアのスペースモール統合（2026.10）の記載あり。"
+ },
+ {
+  "code": "9162",
+  "date": "2026-12-30",
+  "title": "and beauty株式会社の株式の取得（子会社化）に関するお知らせ",
+  "kind": "M&A開示",
+  "url": "https://www.release.tdnet.info/inbs/140120261230505040.pdf",
+  "summary": "",
+  "ma": "and beauty株式会社の株式の取得（子会社化）に関するお知らせ"
+ },
+ {
   "code": "335A",
   "date": "2026-12-29",
   "title": "事業計画及び成長可能性に関する事項",
@@ -81,8 +110,9 @@
   "title": "事業計画及び成長可能性に関する事項",
   "kind": "成長可能性",
   "url": "https://www.release.tdnet.info/inbs/140120261223501735.pdf",
-  "summary": "",
-  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261223501735.pdf"
+  "summary": "2026年9月期通期は売上高13,518百万円（前期比90.5%）、営業損失△142百万円。シニアケア事業は11,154百万円で減収。2027年9月期は売上高14,900百万円と黒字転換を予想し、低収益事業の凍結・撤退、施設・拠点の整理、DX／AI活用を進める。上場維持基準への対応でM&A・アライアンスを促進。",
+  "archive": "https://github.com/kmakyade-stack/ir-lib-x72/releases/download/pdf-archive/140120261223501735.pdf",
+  "ma": "上場維持基準（時価総額）への対応として「M&A・アライアンス促進」、事業規模拡大と収益源多様化を掲げる。成長イメージにも「M&A検討」。"
  },
  {
   "code": "9418",
